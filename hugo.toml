@@ -11,7 +11,7 @@ unsafe = true
 
 [markup.highlight]
 noClasses = true
-style = "github-dark"
+# style = "github-dark"
 
 [markup.goldmark.extensions.passthrough]
 enable = true
@@ -31,12 +31,12 @@ weight = 10
 [[menus.main]]
 name = 'Resume'
 pageRef = '/resume'
-weight = 20
+weight = 15
 [[menus.main]]
 name = 'Posts'
 pageRef = '/'
-weight = 10
+weight = 20
 [[menus.main]]
 name = 'Personal'
 pageRef = '/photography'
-weight = 20
+weight = 25

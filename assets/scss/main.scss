@@ -1,11 +1,22 @@
 $font-body: "Rasa", Georgia, serif;
 
+// :root {
+//   color-scheme: dark;
+//   --bg: #110f0d;
+//   --surface: #1c1916;
+//   --text: #e6dfd3;
+//   --muted: #948c82;
+//   --border: #332e29;
+//   --link: #e0a96d;
+//   --link-visited: #c9958a;
+// }
+
 :root {
-  color-scheme: dark;
-  --bg: #110f0d;
+  color-scheme: light;
+  --bg: #fff;
   --surface: #1c1916;
-  --text: #e6dfd3;
-  --muted: #948c82;
+  --text: #000;
+  --muted: #777;
   --border: #332e29;
   --link: #e0a96d;
   --link-visited: #c9958a;
