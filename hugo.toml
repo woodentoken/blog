@@ -21,36 +21,22 @@ inline = [['\(', '\)'], ['$', '$']]
 
 [menus]
 [[menus.main]]
-name = 'Professional'
-identifier = 'professional'
-weight = 10
-[[menus.main]]
 name = 'About'
 pageRef = '/about'
-parent = 'professional'
 weight = 5
 [[menus.main]]
 name = 'Research'
 pageRef = '/research'
-parent = 'professional'
 weight = 10
 [[menus.main]]
 name = 'Resume'
 pageRef = '/resume'
-parent = 'professional'
 weight = 20
 [[menus.main]]
 name = 'Posts'
 pageRef = '/'
-parent = 'professional'
 weight = 10
-
 [[menus.main]]
 name = 'Personal'
-identifier = 'personal'
-weight = 30
-[[menus.main]]
-name = 'Photography'
 pageRef = '/photography'
-parent = 'personal'
 weight = 20
