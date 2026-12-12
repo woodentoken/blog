@@ -1,12 +1,10 @@
 {{ define "main" }}
-{{ $isPost := in (slice "posts" "poems") .Section }}
+{{ $isPost := eq .Section "posts" }}
 {{ if $isPost }}<div class="with-pane">{{ partial "section-pane.html" . }}{{ end }}
 <article>
   {{ if $isPost }}
   {{ if or (not .Params.title) .Date.IsZero }}{{ errorf "post %s needs both a title and a date in its front matter" .File.Path }}{{ end }}
-  {{/* posts fall back to a placeholder; poems only show an image if one is set */}}
-  {{ $src := .Params.image }}
-  {{ if and (not $src) (eq .Section "posts") }}{{ $src = "images/placeholder.svg" }}{{ end }}
+  {{ $src := .Params.image | default "images/placeholder.svg" }}
   {{ with $src }}{{ with or ($.Resources.Get .) (resources.Get .) }}
   <img class="post-image" src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}">
   {{ end }}{{ end }}

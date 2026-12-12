@@ -50,11 +50,6 @@ name = 'Personal'
 identifier = 'personal'
 weight = 30
 [[menus.main]]
-name = 'Poems'
-pageRef = '/poems'
-parent = 'personal'
-weight = 20
-[[menus.main]]
 name = 'Photography'
 pageRef = '/photography'
 parent = 'personal'

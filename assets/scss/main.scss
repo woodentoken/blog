@@ -62,7 +62,7 @@ hr { border: 0; border-top: 1px solid var(--border); }
   .menu-group ul { margin: .35rem 0 0; }
   .menu-label { text-decoration: underline; text-underline-offset: .2em; }
 }
-// posts and poems open beside their section's list, which stays in view while reading
+// posts open beside their section's list, which stays in view while reading
 .layout > main:has(> .with-pane) { max-width: 56rem; }
 .with-pane { display: grid; grid-template-columns: 13rem minmax(0, 40rem); gap: 3rem; }
 .section-pane {
