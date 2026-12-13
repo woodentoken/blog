@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <script>
+    // runs before the page paints, so a saved theme doesn't flash the default first
+    try { if (localStorage.getItem("theme") === "sun") document.documentElement.dataset.theme = "sun"; } catch {}
+    function toggleTheme() {
+      const root = document.documentElement;
+      const theme = root.dataset.theme === "sun" ? "moon" : "sun";
+      root.dataset.theme = theme;
+      try { localStorage.setItem("theme", theme); } catch {}
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rasa:ital,wght@0,300..700;1,300..700&display=swap">
@@ -20,7 +30,13 @@
 <body>
   <div class="layout">
     <nav class="sidebar" aria-label="Main">
+      <!-- {{ with resources.Get "images/Kaleb.png" }} -->
+      <!--   {{ with .Resize "400x webp" }} -->
+      <!--     <img src="{{ .RelPermalink}}" alt="{{ site.Title }}"> -->
+      <!--   {{ end }} -->
+      <!-- {{ end }} -->
       <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <span class="site-descriptor">Aeronautical Engineer</span>
       {{ with site.Params.email }}<a class="site-email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
       <ul>
         {{ range site.Menus.main }}
@@ -36,6 +52,7 @@
         {{ end }}
         {{ end }}
       </ul>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch color scheme" title="Switch color scheme"></button>
     </nav>
     <main>{{ block "main" . }}{{ end }}</main>
   </div>

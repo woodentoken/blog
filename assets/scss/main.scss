@@ -1,40 +1,63 @@
 $font-body: "Rasa", Georgia, serif;
+$font-small: 1.0rem;
+$font-med: 1.2rem;
+$font-lrg: 1.5rem;
 
-:root {
-  color-scheme: dark;
-  --bg: #110f0d;
-  --surface: #1c1916;
-  --text: #e6dfd3;
-  --muted: #948c82;
+:root[data-theme="sun"] {
+  color-scheme: light;
+  --bg: #efeee9;
+  --surface: #ffffff;
+  --text: #090707;
+  --muted: #191717;
   --border: #332e29;
-  --link: #e0a96d;
-  --link-visited: #c9958a;
+  --link: #037;
+  --link-visited: #066;
 }
 
-body { background: var(--bg); color: var(--text); margin: 2rem 0; padding: 0 2rem; font-family: $font-body; font-size: 1.2rem; line-height: 1.5; }
+// moon is the default, including when JavaScript is off
+:root {
+  color-scheme: dark;
+  --bg: #001;
+  --surface: #222;
+  --text: #fff;
+  --muted: #ccc;
+  --border: #332e29;
+  --link: #c09;
+  --link-visited: #b3f;
+}
+
+body { background: var(--bg); color: var(--text); margin: 2rem 0; padding: 0 2rem; font-family: $font-body; font-size: $font-med; line-height: 1.5; }
 time { color: var(--muted); }
 img, pre { max-width: 100%; overflow-x: auto; }
 .post-image { display: block; width: 100%; aspect-ratio: 12 / 5; object-fit: cover; margin-bottom: 1.5rem; }
 .post-filter {
-  display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-bottom: 1rem;
-  label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); }
-  input, select, button { font: inherit; font-size: .9rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .25rem .5rem; }
+  display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-bottom: $font-med;
+  label { display: flex; flex-direction: column; font-size: $font-small; color: var(--muted); }
+  input, select, button { font: inherit; font-size: $font-small; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .25rem .5rem; }
   button { cursor: pointer; &:hover { border-color: var(--muted); } }
 }
 .post-filter-empty { color: var(--muted); }
-.post-month h2 { font-size: 1.3rem; color: var(--muted); font-weight: 700; margin: 1.75rem 0 .5rem; }
+.post-month h2 { font-size: $font-med; color: var(--muted); font-weight: 700; margin: 1.75rem 0 .5rem; }
 .post-list {
   list-style: none; padding: 0; margin: 0;
   li { display: flex; gap: 1rem; margin-bottom: .3rem; }
   time { flex: 0 0 3.5rem; }
 }
 .sidebar ul { list-style: none; padding: 0; }
+// shows the theme a click switches to
+.theme-toggle {
+  position: fixed; left: 2rem; bottom: 2rem;
+  background: none; border: 0; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer;
+  &:hover { color: var(--text); }
+  &::before { content: "\2600\FE0E"; }
+  [data-theme="sun"] &::before { content: "\263E\FE0E"; }
+}
 .post-header { margin-bottom: 1.5rem; h1 { margin-bottom: .25rem; } }
 // padding gives tall formulas room inside the scroll box, which would otherwise clip them
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
 // Rasa has a small x-height, so monospace text looks oversized next to it at the same size
 code, kbd, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85em; }
-pre code { font-size: 1em; }
+pre code { font-size: $font-small; }
 
 a { color: var(--link); &:visited { color: var(--link-visited); } }
 :not(pre) > code, kbd { background: var(--surface); padding: .1em .3em; border-radius: 3px; }
@@ -44,35 +67,61 @@ blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--bor
 table { border-collapse: collapse; }
 th, td { padding: .3em .75em; border-bottom: 1px solid var(--border); }
 hr { border: 0; border-top: 1px solid var(--border); }
-// the highlighter writes its own cool-toned background inline; match the warm palette instead
-.highlight pre { background-color: var(--surface) !important; }
+// the highlighter writes light-on-dark colors inline, so code blocks stay dark in both themes
+.highlight pre { background-color: #222 !important; }
+.center { display: block; margin-inline: auto; }
 
 // menu sits at the left edge; content is centered in the remaining space
-.layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; }
-.layout > main { width: 100%; max-width: 40rem; justify-self: center; }
+.layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+.layout > main { width: 100%; max-width: 55rem; justify-self: center; }
 .sidebar {
-  position: sticky; top: 2rem; align-self: start;
+  position: sticky;
+  top: 2rem;
+  align-self: start;
   a, a:visited { color: var(--muted); text-decoration: none; }
   a:hover, a[aria-current="page"] { color: var(--text); }
   a[aria-current="page"] { border-left: 2px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
-  .site-title, .site-title:visited { display: block; color: var(--text); font-weight: 700; font-size: 1.45rem; }
-  .site-email { display: block; margin: .15rem 0 1.25rem; font-size: .95rem; overflow-wrap: anywhere; }
+  .site-title, .site-title:visited { display: block; color: var(--text); font-weight: 800; font-size: $font-lrg; }
+  .site-email { display: block; margin: .15rem 0 1.25rem; font-size: $font-small; overflow-wrap: anywhere; }
+  .site-descriptor { display: block; margin: .15rem 0 .15rem; font-size: $font-small; overflow-wrap: anywhere; }
   li { margin-bottom: .35rem; }
   .menu-group { margin: .9rem 0; }
   .menu-group ul { margin: .35rem 0 0; }
   .menu-label { text-decoration: underline; text-underline-offset: .2em; }
 }
+.callout {
+  border-left: 4px solid var(--callout-color, #fff);
+  background: color-mix(in srgb, var(--callout-color, #aaa) 8%, transparent);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  margin: 1.25rem 0;
+}
+.callout-title { font-weight: 600; margin: 0; }
+.callout-body > :last-child { margin-bottom: 0; }
+
+summary.callout-title { cursor: pointer; list-style: none; }
+summary.callout-title::-webkit-details-marker { display: none; }
+summary.callout-title::after { content: "▸"; float: right; transition: transform .2s; }
+details[open] > summary.callout-title::after { transform: rotate(90deg); }
+details[open] > summary { margin-bottom: 0.5rem; }
+
+.callout-note      { --callout-color: #448aff; }
+.callout-tip       { --callout-color: #00bfa5; }
+.callout-important { --callout-color: #7c4dff; }
+.callout-warning   { --callout-color: #ff9100; }
+.callout-caution   { --callout-color: #ff5252; }
+
 // posts open beside their section's list, which stays in view while reading
 .layout > main:has(> .with-pane) { max-width: 56rem; }
 .with-pane { display: grid; grid-template-columns: 13rem minmax(0, 40rem); gap: 3rem; }
 .section-pane {
   position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto;
-  padding-right: 1rem; border-right: 1px solid var(--border); font-size: 1rem;
+  padding-right: 1rem; border-right: 1px solid var(--border); font-size: $font-small;
   a, a:visited { color: var(--muted); text-decoration: none; }
   a:hover, a[aria-current="page"] { color: var(--text); }
   a[aria-current="page"] { border-left: 2px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
-  .section-pane-title, .section-pane-title:visited { display: block; color: var(--text); font-weight: 700; font-size: 1.15rem; }
-  h2 { font-size: 1rem; color: var(--muted); margin: 1rem 0 .3rem; }
+  .section-pane-title, .section-pane-title:visited { display: block; color: var(--text); font-weight: 700; font-size: $font-med; }
+  h2 { font-size: $font-med; color: var(--muted); margin: 1rem 0 .3rem; }
   ul { list-style: none; padding: 0 0 0 calc(.6rem + 2px); margin: 0; }
   li { margin-bottom: .25rem; }
 }
@@ -85,12 +134,13 @@ hr { border: 0; border-top: 1px solid var(--border); }
 // on narrow screens the menu becomes a row above the content
 @media (max-width: 48rem) {
   body { padding: 0 1rem; }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0rem; }
   .layout > main { justify-self: stretch; }
   .sidebar {
     position: static;
     ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; }
     .menu-group { margin: 0; flex-basis: 100%; }
+    .theme-toggle { position: fixed; bottom: auto; top: 35px; right: 20px; left: auto;}
     a[aria-current="page"] { border-left: 0; padding-left: 0; margin-left: 0; border-bottom: 2px solid var(--link); }
   }
 }
