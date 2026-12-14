@@ -1,0 +1,26 @@
+{{- /* Serves local PNG/JPEG/WebP images that set a width as WebP at 2x that width. Everything else is left as is. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $u := urls.Parse .Destination -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $img := . -}}
+    {{- if in (slice "png" "jpeg" "webp") .MediaType.SubType -}}
+      {{- with $.Attributes.width -}}
+        {{- $target := mul 2 (int .) -}}
+        {{- if gt $img.Width $target -}}
+          {{- $img = $img.Resize (printf "%dx webp" $target) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $src = $img.RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- range $k, $v := .Attributes -}}
+    {{- if $v }}{{ printf " %s=%q" $k (string $v) | safeHTMLAttr }}{{ end -}}
+  {{- end -}}
+>

@@ -2,7 +2,7 @@
 title = ''
 +++
 
-![Kaleb Bordner](../assets/images/Kaleb.png)
+![Kaleb Bordner](images/Kaleb.png)
 {.center width=333}
 
 I am currently a 4th year doctoral candidate in the [department of mechanical and aerospace engineering](https://mae.ucdavis.edu/) at the University of California, Davis.
