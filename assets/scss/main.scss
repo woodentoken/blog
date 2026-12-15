@@ -1,39 +1,59 @@
-$font-body: "Rasa", Georgia, serif;
-$font-small: 1.0rem;
-$font-med: 1.2rem;
-$font-lrg: 1.5rem;
+// $font-body:  "WebCM Serif 10", "Rasa", Georgia, serif;
+$font-body: "STIX Two Text", "WebCM Serif 10", "Rasa", Georgia, serif;
+$font-small: 1.25rem;
+$font-med: 1.4rem;
+$font-lrg: 1.6rem;
 
 :root[data-theme="sun"] {
   color-scheme: light;
-  --bg: #efeee9;
-  --surface: #ffffff;
-  --text: #090707;
+  --bg: #fff;
+  --surface: #ddd;
+  --text: #070707;
   --muted: #191717;
   --border: #332e29;
   --link: #037;
   --link-visited: #066;
 }
 
+// one gap between the content and every edge of the viewport
+:root { --page-pad: 4rem; }
+
 // moon is the default, including when JavaScript is off
 :root {
   color-scheme: dark;
-  --bg: #001;
+  --bg: #000;
   --surface: #222;
-  --text: #fff;
-  --muted: #ccc;
+  --text: #ddd;
+  --muted: #fff;
   --border: #332e29;
-  --link: #c09;
-  --link-visited: #b3f;
+  --link: #e09;
+  --link-visited: #e3f;
 }
 
-body { background: var(--bg); color: var(--text); margin: 2rem 0; padding: 0 2rem; font-family: $font-body; font-size: $font-med; line-height: 1.5; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: var(--page-pad);
+  font-family: $font-body;
+  font-weight: 400;
+  font-size: $font-small;
+  line-height: 1.75;
+}
+h1 { font-size: $font-lrg; }
+h2 { font-size: $font-med; }
+h3, h4, h5, h6 { font-size: $font-small; }
 time { color: var(--muted); }
 img, pre { max-width: 100%; overflow-x: auto; }
+img { height: auto; }
+
+// cross-document view transitions: navigations crossfade instead of blanking and repainting
+@view-transition { navigation: auto; }
 .post-image { display: block; width: 100%; aspect-ratio: 12 / 5; object-fit: cover; margin-bottom: 1.5rem; }
 .post-filter {
   display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-bottom: $font-med;
   label { display: flex; flex-direction: column; font-size: $font-small; color: var(--muted); }
-  input, select, button { font: inherit; font-size: $font-small; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .25rem .5rem; }
+  input, select, button { font: inherit; font-size: $font-small; color: var(--text); background: var(--surface); border: 0px solid var(--border); border-radius: 1px; padding: .2rem .5rem; }
   button { cursor: pointer; &:hover { border-color: var(--muted); } }
 }
 .post-filter-empty { color: var(--muted); }
@@ -43,10 +63,10 @@ img, pre { max-width: 100%; overflow-x: auto; }
   li { display: flex; gap: 1rem; margin-bottom: .3rem; }
   time { flex: 0 0 3.5rem; }
 }
-.sidebar ul { list-style: none; padding: 0; }
+//
 // shows the theme a click switches to
 .theme-toggle {
-  position: fixed; left: 2rem; bottom: 2rem;
+  position: fixed; left: var(--page-pad); bottom: var(--page-pad);
   background: none; border: 0; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer;
   &:hover { color: var(--text); }
   &::before { content: "\2600\FE0E"; }
@@ -72,19 +92,26 @@ hr { border: 0; border-top: 1px solid var(--border); }
 .center { display: block; margin-inline: auto; }
 
 // menu sits at the left edge; content is centered in the remaining space
-.layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
-.layout > main { width: 100%; max-width: 55rem; justify-self: center; }
+.layout { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 3rem; }
+.layout > main { width: 100%; max-width: 45rem; justify-self: center; }
+// the page's leading element starts flush with the padding, level with the sidebar;
+// three levels reach the h1 in main > article > header and the pane in main > .with-pane > nav
+.layout > main > :first-child,
+.layout > main > :first-child > :first-child,
+.layout > main > :first-child > :first-child > :first-child { margin-top: 0; }
 .sidebar {
   position: sticky;
-  top: 2rem;
+  top: var(--page-pad);
   align-self: start;
-  a, a:visited { color: var(--muted); text-decoration: none; }
+  img { max-width: 20rem; padding: 0 0 20px 0; }
+  a, a:visited { color: var(--muted); text-decoration: none; font-weight: 600; }
   a:hover, a[aria-current="page"] { color: var(--text); }
-  a[aria-current="page"] { border-left: 2px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
-  .site-title, .site-title:visited { display: block; color: var(--text); font-weight: 800; font-size: $font-lrg; }
-  .site-email { display: block; margin: .15rem 0 1.25rem; font-size: $font-small; overflow-wrap: anywhere; }
+  a[aria-current="page"] { border-left: 3px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
+  .site-title, .site-title:visited { display: block; color: var(--text); font-weight: 600; font-size: $font-lrg; }
+  .site-email { display: block; margin: .15rem 0 1.25rem; font-size: $font-small; font-weight: 400; overflow-wrap: anywhere; }
   .site-descriptor { display: block; margin: .15rem 0 .15rem; font-size: $font-small; overflow-wrap: anywhere; }
-  li { margin-bottom: .35rem; }
+  ul { list-style: none; padding: 0; }
+  li { margin-bottom: .35rem; font-size: $font-med; }
   .menu-group { margin: .9rem 0; }
   .menu-group ul { margin: .35rem 0 0; }
   .menu-label { text-decoration: underline; text-underline-offset: .2em; }
@@ -96,7 +123,7 @@ hr { border: 0; border-top: 1px solid var(--border); }
   padding: 0.6rem 1rem;
   margin: 1.25rem 0;
 }
-.callout-title { font-weight: 600; margin: 0; }
+.callout-title { font-weight: 600; font-size: $font-med; margin: 0; }
 .callout-body > :last-child { margin-bottom: 0; }
 
 summary.callout-title { cursor: pointer; list-style: none; }
@@ -115,32 +142,34 @@ details[open] > summary { margin-bottom: 0.5rem; }
 .layout > main:has(> .with-pane) { max-width: 56rem; }
 .with-pane { display: grid; grid-template-columns: 13rem minmax(0, 40rem); gap: 3rem; }
 .section-pane {
-  position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto;
+  position: sticky; top: var(--page-pad); align-self: start; max-height: calc(100vh - 2 * var(--page-pad)); overflow-y: auto;
   padding-right: 1rem; border-right: 1px solid var(--border); font-size: $font-small;
   a, a:visited { color: var(--muted); text-decoration: none; }
   a:hover, a[aria-current="page"] { color: var(--text); }
-  a[aria-current="page"] { border-left: 2px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
+  a[aria-current="page"] { border-left: 3px solid var(--link); padding-left: .6rem; margin-left: calc(-.6rem - 2px); }
   .section-pane-title, .section-pane-title:visited { display: block; color: var(--text); font-weight: 700; font-size: $font-med; }
   h2 { font-size: $font-med; color: var(--muted); margin: 1rem 0 .3rem; }
   ul { list-style: none; padding: 0 0 0 calc(.6rem + 2px); margin: 0; }
   li { margin-bottom: .25rem; }
 }
 // three columns need room; below that the list pane drops away and the post fills the space
-@media (max-width: 68rem) {
+@media (max-width: 76rem) {
   .layout > main:has(> .with-pane) { max-width: 40rem; }
   .with-pane { display: block; }
   .section-pane { display: none; }
 }
 // on narrow screens the menu becomes a row above the content
-@media (max-width: 48rem) {
-  body { padding: 0 1rem; }
+@media (max-width: 76rem) {
+  :root { --page-pad: 4rem; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0rem; }
-  .layout > main { justify-self: stretch; }
+  .layout > main { justify-self: center; }
   .sidebar {
     position: static;
-    ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; }
+    text-align: center;
+    img { display: block; margin-inline: auto; }
+    ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 3.25rem; margin: 20; }
     .menu-group { margin: 0; flex-basis: 100%; }
-    .theme-toggle { position: fixed; bottom: auto; top: 35px; right: 20px; left: auto;}
+    .theme-toggle { position: fixed; bottom: auto; top: var(--page-pad); right: var(--page-pad); left: auto; }
     a[aria-current="page"] { border-left: 0; padding-left: 0; margin-left: 0; border-bottom: 2px solid var(--link); }
   }
 }

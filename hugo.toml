@@ -36,14 +36,14 @@ weight = 5
 name = 'Research'
 pageRef = '/research'
 weight = 10
-[[menus.main]]
-name = 'Resume'
-pageRef = '/resume'
-weight = 20
+# [[menus.main]]
+# name = 'Resume'
+# pageRef = '/resume'
+# weight = 20
 [[menus.main]]
 name = 'Posts'
 pageRef = '/'
-weight = 10
+weight = 15
 [[menus.main]]
 name = 'Personal'
 pageRef = '/photography'

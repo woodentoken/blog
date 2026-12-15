@@ -9,10 +9,13 @@
   <img class="post-image" src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}">
   {{ end }}{{ end }}
   {{ end }}
+  {{/* untitled pages (about, research) get no header, so an empty one doesn't push their content down */}}
+  {{ with .Title }}
   <header class="post-header">
-    <h1>{{ .Title }}</h1>
-    {{ if $isPost }}<time>{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+    <h1>{{ . }}</h1>
+    {{ if $isPost }}<time>{{ $.Date.Format "2006-01-02" }}</time>{{ end }}
   </header>
+  {{ end }}
   {{ .Content }}
 </article>
 {{ if $isPost }}</div>{{ end }}
