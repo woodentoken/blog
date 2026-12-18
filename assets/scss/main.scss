@@ -1,8 +1,8 @@
 // $font-body:  "WebCM Serif 10", "Rasa", Georgia, serif;
 $font-body: "STIX Two Text", "WebCM Serif 10", "Rasa", Georgia, serif;
-$font-small: 1.25rem;
-$font-med: 1.4rem;
-$font-lrg: 1.6rem;
+$font-small: 1.2rem;
+$font-med: 1.3rem;
+$font-lrg: 1.5rem;
 
 :root[data-theme="sun"] {
   color-scheme: light;
@@ -11,8 +11,8 @@ $font-lrg: 1.6rem;
   --text: #070707;
   --muted: #191717;
   --border: #332e29;
-  --link: #037;
-  --link-visited: #066;
+  --link: #06b;
+  --link-visited: #369;
 }
 
 // one gap between the content and every edge of the viewport
@@ -66,7 +66,7 @@ img { height: auto; }
 //
 // shows the theme a click switches to
 .theme-toggle {
-  position: fixed; left: var(--page-pad); bottom: var(--page-pad);
+  position: fixed; top: var(--page-pad); right: var(--page-pad);
   background: none; border: 0; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer;
   &:hover { color: var(--text); }
   &::before { content: "\2600\FE0E"; }
@@ -91,9 +91,13 @@ hr { border: 0; border-top: 1px solid var(--border); }
 .highlight pre { background-color: #222 !important; }
 .center { display: block; margin-inline: auto; }
 
-// menu sits at the left edge; content is centered in the remaining space
-.layout { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 3rem; }
-.layout > main { width: 100%; max-width: 45rem; justify-self: center; }
+// menu and content sit together as one centered block, with empty space on either side;
+// --content-w is the main column's width
+.layout {
+  --content-w: 52rem;
+  display: grid; grid-template-columns: 20rem minmax(0, var(--content-w)); gap: 4.5rem; justify-content: center;
+}
+.layout > main { width: 100%; max-width: var(--content-w); justify-self: center; }
 // the page's leading element starts flush with the padding, level with the sidebar;
 // three levels reach the h1 in main > article > header and the pane in main > .with-pane > nav
 .layout > main > :first-child,
@@ -139,7 +143,7 @@ details[open] > summary { margin-bottom: 0.5rem; }
 .callout-caution   { --callout-color: #ff5252; }
 
 // posts open beside their section's list, which stays in view while reading
-.layout > main:has(> .with-pane) { max-width: 56rem; }
+.layout:has(> main > .with-pane) { --content-w: 56rem; }
 .with-pane { display: grid; grid-template-columns: 13rem minmax(0, 40rem); gap: 3rem; }
 .section-pane {
   position: sticky; top: var(--page-pad); align-self: start; max-height: calc(100vh - 2 * var(--page-pad)); overflow-y: auto;
@@ -154,12 +158,12 @@ details[open] > summary { margin-bottom: 0.5rem; }
 }
 // three columns need room; below that the list pane drops away and the post fills the space
 @media (max-width: 76rem) {
-  .layout > main:has(> .with-pane) { max-width: 40rem; }
+  .layout:has(> main > .with-pane) { --content-w: 40rem; }
   .with-pane { display: block; }
   .section-pane { display: none; }
 }
 // on narrow screens the menu becomes a row above the content
-@media (max-width: 76rem) {
+@media (max-width: 78rem) {
   :root { --page-pad: 4rem; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0rem; }
   .layout > main { justify-self: center; }
@@ -169,7 +173,6 @@ details[open] > summary { margin-bottom: 0.5rem; }
     img { display: block; margin-inline: auto; }
     ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 3.25rem; margin: 20; }
     .menu-group { margin: 0; flex-basis: 100%; }
-    .theme-toggle { position: fixed; bottom: auto; top: var(--page-pad); right: var(--page-pad); left: auto; }
     a[aria-current="page"] { border-left: 0; padding-left: 0; margin-left: 0; border-bottom: 2px solid var(--link); }
   }
 }

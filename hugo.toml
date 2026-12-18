@@ -32,19 +32,23 @@ inline = [['\(', '\)'], ['$', '$']]
 name = 'About'
 pageRef = '/about'
 weight = 5
+
 [[menus.main]]
 name = 'Research'
 pageRef = '/research'
 weight = 10
-# [[menus.main]]
-# name = 'Resume'
-# pageRef = '/resume'
-# weight = 20
+
 [[menus.main]]
-name = 'Posts'
+name = 'Writing'
 pageRef = '/'
 weight = 15
+
+[[menus.main]]
+name = 'Reading'
+pageRef = '/reading'
+weight = 20
+
 [[menus.main]]
 name = 'Personal'
-pageRef = '/photography'
-weight = 20
+pageRef = '/personal'
+weight = 25
